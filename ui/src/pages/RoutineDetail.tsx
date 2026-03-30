@@ -697,7 +697,7 @@ export function RoutineDetail() {
       {/* Assignment row */}
       <div className="overflow-x-auto overscroll-x-contain">
         <div className="inline-flex min-w-full flex-wrap items-center gap-2 text-sm text-muted-foreground sm:min-w-max sm:flex-nowrap">
-          <span>For</span>
+          <span>담당</span>
           <InlineEntitySelector
             ref={assigneeSelectorRef}
             value={editDraft.assigneeAgentId}
@@ -742,7 +742,7 @@ export function RoutineDetail() {
               );
             }}
           />
-          <span>in</span>
+          <span>프로젝트</span>
           <InlineEntitySelector
             ref={projectSelectorRef}
             value={editDraft.projectId}

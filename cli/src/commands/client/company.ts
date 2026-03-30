@@ -80,7 +80,7 @@ const IMPORT_INCLUDE_OPTIONS: Array<{
 }> = [
   { value: "company", label: "Company", hint: "name, branding, and company settings" },
   { value: "projects", label: "Projects", hint: "projects and workspace metadata" },
-  { value: "issues", label: "Tasks", hint: "tasks and recurring routines" },
+  { value: "issues", label: "이슈", hint: "이슈와 정기 작업" },
   { value: "agents", label: "Agents", hint: "agent records and org structure" },
   { value: "skills", label: "Skills", hint: "company skill packages and references" },
 ];
@@ -311,7 +311,7 @@ function getGroupLabel(group: ImportSelectableGroup): string {
     case "projects":
       return "Projects";
     case "issues":
-      return "Tasks";
+      return "이슈";
     case "agents":
       return "Agents";
     case "skills":
@@ -399,7 +399,7 @@ async function promptForImportSelection(preview: CompanyPortabilityPreviewResult
         },
         {
           value: "issues",
-          label: "Select Tasks",
+          label: "이슈 선택",
           hint: summarizeGroupSelection(catalog, state, "issues"),
         },
         {
@@ -641,7 +641,7 @@ export function renderCompanyImportPreview(
   );
   appendPreviewExamples(
     lines,
-    "Task examples",
+    "이슈 예시",
     preview.plan.issuePlans.map((plan) => ({
       action: plan.action,
       label: `${plan.slug} -> ${plan.plannedTitle}`,
@@ -1040,7 +1040,7 @@ function assertDeleteFlags(opts: CompanyDeleteOptions): void {
 }
 
 export function registerCompanyCommands(program: Command): void {
-  const company = program.command("company").description("회사 작업");
+  const company = program.command("company").description("회사 관리");
 
   addCommonClientOptions(
     company

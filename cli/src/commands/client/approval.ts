@@ -43,7 +43,7 @@ interface ApprovalCommentOptions extends BaseClientOptions {
 }
 
 export function registerApprovalCommands(program: Command): void {
-  const approval = program.command("approval").description("승인 작업");
+  const approval = program.command("approval").description("승인 관리");
 
   addCommonClientOptions(
     approval

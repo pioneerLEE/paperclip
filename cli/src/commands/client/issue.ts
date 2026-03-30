@@ -62,7 +62,7 @@ interface IssueCheckoutOptions extends BaseClientOptions {
 }
 
 export function registerIssueCommands(program: Command): void {
-  const issue = program.command("issue").description("이슈 작업");
+  const issue = program.command("issue").description("이슈 관리");
 
   addCommonClientOptions(
     issue

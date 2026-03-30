@@ -13,7 +13,7 @@ interface DashboardGetOptions extends BaseClientOptions {
 }
 
 export function registerDashboardCommands(program: Command): void {
-  const dashboard = program.command("dashboard").description("대시보드 요약 작업");
+  const dashboard = program.command("dashboard").description("대시보드 요약 조회");
 
   addCommonClientOptions(
     dashboard

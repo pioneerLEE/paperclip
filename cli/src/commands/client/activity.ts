@@ -17,7 +17,7 @@ interface ActivityListOptions extends BaseClientOptions {
 }
 
 export function registerActivityCommands(program: Command): void {
-  const activity = program.command("activity").description("활동 로그 작업");
+  const activity = program.command("activity").description("활동 로그 조회");
 
   addCommonClientOptions(
     activity

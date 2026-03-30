@@ -157,7 +157,7 @@ function buildAgentEnvExports(input: {
 }
 
 export function registerAgentCommands(program: Command): void {
-  const agent = program.command("agent").description("에이전트 작업");
+  const agent = program.command("agent").description("에이전트 관리");
 
   addCommonClientOptions(
     agent
