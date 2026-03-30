@@ -17,16 +17,16 @@ interface ActivityListOptions extends BaseClientOptions {
 }
 
 export function registerActivityCommands(program: Command): void {
-  const activity = program.command("activity").description("Activity log operations");
+  const activity = program.command("activity").description("활동 로그 작업");
 
   addCommonClientOptions(
     activity
       .command("list")
-      .description("List company activity log entries")
-      .requiredOption("-C, --company-id <id>", "Company ID")
-      .option("--agent-id <id>", "Filter by agent ID")
-      .option("--entity-type <type>", "Filter by entity type")
-      .option("--entity-id <id>", "Filter by entity ID")
+      .description("회사 활동 로그 항목 목록")
+      .requiredOption("-C, --company-id <id>", "회사 ID")
+      .option("--agent-id <id>", "에이전트 ID로 필터링")
+      .option("--entity-type <type>", "엔터티 유형으로 필터링")
+      .option("--entity-id <id>", "엔터티 ID로 필터링")
       .action(async (opts: ActivityListOptions) => {
         try {
           const ctx = resolveCommandContext(opts, { requireCompany: true });

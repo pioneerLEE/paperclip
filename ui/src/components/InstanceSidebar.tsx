@@ -4,6 +4,7 @@ import { NavLink } from "@/lib/router";
 import { pluginsApi } from "@/api/plugins";
 import { queryKeys } from "@/lib/queryKeys";
 import { SidebarNavItem } from "./SidebarNavItem";
+import { translateUiText as tr } from "../lib/translate";
 
 export function InstanceSidebar() {
   const { data: plugins } = useQuery({
@@ -16,7 +17,7 @@ export function InstanceSidebar() {
       <div className="flex items-center gap-2 px-3 h-12 shrink-0">
         <Settings className="h-4 w-4 text-muted-foreground shrink-0 ml-1" />
         <span className="flex-1 text-sm font-bold text-foreground truncate">
-          Instance Settings
+          {tr("Instance Settings")}
         </span>
       </div>
 

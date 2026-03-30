@@ -7,11 +7,11 @@ export async function databaseCheck(config: PaperclipConfig, configPath?: string
   if (config.database.mode === "postgres") {
     if (!config.database.connectionString) {
       return {
-        name: "Database",
+        name: "데이터베이스",
         status: "fail",
-        message: "PostgreSQL mode selected but no connection string configured",
+        message: "PostgreSQL 모드가 선택되었지만 연결 문자열이 설정되지 않았습니다",
         canRepair: false,
-        repairHint: "Run `paperclipai configure --section database`",
+        repairHint: "`paperclipai configure --section database` 를 실행하세요",
       };
     }
 
@@ -20,17 +20,17 @@ export async function databaseCheck(config: PaperclipConfig, configPath?: string
       const db = createDb(config.database.connectionString);
       await db.execute("SELECT 1");
       return {
-        name: "Database",
+        name: "데이터베이스",
         status: "pass",
-        message: "PostgreSQL connection successful",
+        message: "PostgreSQL 연결에 성공했습니다",
       };
     } catch (err) {
       return {
-        name: "Database",
+        name: "데이터베이스",
         status: "fail",
-        message: `Cannot connect to PostgreSQL: ${err instanceof Error ? err.message : String(err)}`,
+        message: `PostgreSQL 에 연결할 수 없습니다: ${err instanceof Error ? err.message : String(err)}`,
         canRepair: false,
-        repairHint: "Check your connection string and ensure PostgreSQL is running",
+        repairHint: "연결 문자열을 확인하고 PostgreSQL 이 실행 중인지 점검하세요",
       };
     }
   }
@@ -43,17 +43,17 @@ export async function databaseCheck(config: PaperclipConfig, configPath?: string
     }
 
     return {
-      name: "Database",
+      name: "데이터베이스",
       status: "pass",
-      message: `Embedded PostgreSQL configured at ${dataDir} (port ${config.database.embeddedPostgresPort})`,
+      message: `내장 PostgreSQL 이 ${dataDir} 에 설정되어 있습니다 (포트 ${config.database.embeddedPostgresPort})`,
     };
   }
 
   return {
-    name: "Database",
+    name: "데이터베이스",
     status: "fail",
-    message: `Unknown database mode: ${String(config.database.mode)}`,
+    message: `알 수 없는 데이터베이스 모드입니다: ${String(config.database.mode)}`,
     canRepair: false,
-    repairHint: "Run `paperclipai configure --section database`",
+    repairHint: "`paperclipai configure --section database` 를 실행하세요",
   };
 }

@@ -13,13 +13,13 @@ interface DashboardGetOptions extends BaseClientOptions {
 }
 
 export function registerDashboardCommands(program: Command): void {
-  const dashboard = program.command("dashboard").description("Dashboard summary operations");
+  const dashboard = program.command("dashboard").description("대시보드 요약 작업");
 
   addCommonClientOptions(
     dashboard
       .command("get")
-      .description("Get dashboard summary for a company")
-      .requiredOption("-C, --company-id <id>", "Company ID")
+      .description("회사 대시보드 요약 조회")
+      .requiredOption("-C, --company-id <id>", "회사 ID")
       .action(async (opts: DashboardGetOptions) => {
         try {
           const ctx = resolveCommandContext(opts, { requireCompany: true });

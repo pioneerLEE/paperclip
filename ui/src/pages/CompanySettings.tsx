@@ -128,7 +128,7 @@ export function CompanySettings() {
     },
     onError: (err) => {
       setInviteError(
-        err instanceof Error ? err.message : "Failed to create invite"
+        err instanceof Error ? err.message : "초대 생성에 실패했습니다"
       );
     }
   });
@@ -207,7 +207,7 @@ export function CompanySettings() {
   if (!selectedCompany) {
     return (
       <div className="text-sm text-muted-foreground">
-        No company selected. Select a company from the switcher above.
+        선택된 회사가 없습니다. 위 스위처에서 회사를 선택하세요.
       </div>
     );
   }
@@ -511,7 +511,7 @@ export function CompanySettings() {
               onClick={() => {
                 if (!selectedCompanyId) return;
                 const confirmed = window.confirm(
-                  `Archive company "${selectedCompany.name}"? It will be hidden from the sidebar.`
+                  `회사 "${selectedCompany.name}"를 보관 처리할까요? 사이드바에서 숨겨집니다.`
                 );
                 if (!confirmed) return;
                 const nextCompanyId =

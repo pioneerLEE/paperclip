@@ -14,17 +14,17 @@ export function logCheck(config: PaperclipConfig, configPath?: string): CheckRes
   try {
     fs.accessSync(reportedDir, fs.constants.W_OK);
     return {
-      name: "Log directory",
+      name: "로그 디렉터리",
       status: "pass",
-      message: `Log directory is writable: ${reportedDir}`,
+      message: `로그 디렉터리에 쓰기 가능합니다: ${reportedDir}`,
     };
   } catch {
     return {
-      name: "Log directory",
+      name: "로그 디렉터리",
       status: "fail",
-      message: `Log directory is not writable: ${logDir}`,
+      message: `로그 디렉터리에 쓸 수 없습니다: ${logDir}`,
       canRepair: false,
-      repairHint: "Check file permissions on the log directory",
+      repairHint: "로그 디렉터리의 파일 권한을 확인하세요",
     };
   }
 }

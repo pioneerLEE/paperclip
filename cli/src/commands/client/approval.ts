@@ -43,14 +43,14 @@ interface ApprovalCommentOptions extends BaseClientOptions {
 }
 
 export function registerApprovalCommands(program: Command): void {
-  const approval = program.command("approval").description("Approval operations");
+  const approval = program.command("approval").description("승인 작업");
 
   addCommonClientOptions(
     approval
       .command("list")
-      .description("List approvals for a company")
-      .requiredOption("-C, --company-id <id>", "Company ID")
-      .option("--status <status>", "Status filter")
+      .description("회사 승인 요청 목록")
+      .requiredOption("-C, --company-id <id>", "회사 ID")
+      .option("--status <status>", "상태 필터")
       .action(async (opts: ApprovalListOptions) => {
         try {
           const ctx = resolveCommandContext(opts, { requireCompany: true });
@@ -93,8 +93,8 @@ export function registerApprovalCommands(program: Command): void {
   addCommonClientOptions(
     approval
       .command("get")
-      .description("Get one approval")
-      .argument("<approvalId>", "Approval ID")
+      .description("승인 요청 1건 조회")
+      .argument("<approvalId>", "승인 ID")
       .action(async (approvalId: string, opts: BaseClientOptions) => {
         try {
           const ctx = resolveCommandContext(opts);
@@ -109,12 +109,12 @@ export function registerApprovalCommands(program: Command): void {
   addCommonClientOptions(
     approval
       .command("create")
-      .description("Create an approval request")
-      .requiredOption("-C, --company-id <id>", "Company ID")
-      .requiredOption("--type <type>", "Approval type (hire_agent|approve_ceo_strategy)")
-      .requiredOption("--payload <json>", "Approval payload as JSON object")
-      .option("--requested-by-agent-id <id>", "Requesting agent ID")
-      .option("--issue-ids <csv>", "Comma-separated linked issue IDs")
+      .description("승인 요청 생성")
+      .requiredOption("-C, --company-id <id>", "회사 ID")
+      .requiredOption("--type <type>", "승인 유형(hire_agent|approve_ceo_strategy)")
+      .requiredOption("--payload <json>", "승인 payload JSON 객체")
+      .option("--requested-by-agent-id <id>", "요청한 에이전트 ID")
+      .option("--issue-ids <csv>", "연결할 이슈 ID 목록(쉼표 구분)")
       .action(async (opts: ApprovalCreateOptions) => {
         try {
           const ctx = resolveCommandContext(opts, { requireCompany: true });
@@ -137,10 +137,10 @@ export function registerApprovalCommands(program: Command): void {
   addCommonClientOptions(
     approval
       .command("approve")
-      .description("Approve an approval request")
-      .argument("<approvalId>", "Approval ID")
-      .option("--decision-note <text>", "Decision note")
-      .option("--decided-by-user-id <id>", "Decision actor user ID")
+      .description("승인 요청 승인")
+      .argument("<approvalId>", "승인 ID")
+      .option("--decision-note <text>", "결정 메모")
+      .option("--decided-by-user-id <id>", "결정한 사용자 ID")
       .action(async (approvalId: string, opts: ApprovalDecisionOptions) => {
         try {
           const ctx = resolveCommandContext(opts);
@@ -159,10 +159,10 @@ export function registerApprovalCommands(program: Command): void {
   addCommonClientOptions(
     approval
       .command("reject")
-      .description("Reject an approval request")
-      .argument("<approvalId>", "Approval ID")
-      .option("--decision-note <text>", "Decision note")
-      .option("--decided-by-user-id <id>", "Decision actor user ID")
+      .description("승인 요청 거절")
+      .argument("<approvalId>", "승인 ID")
+      .option("--decision-note <text>", "결정 메모")
+      .option("--decided-by-user-id <id>", "결정한 사용자 ID")
       .action(async (approvalId: string, opts: ApprovalDecisionOptions) => {
         try {
           const ctx = resolveCommandContext(opts);
@@ -181,10 +181,10 @@ export function registerApprovalCommands(program: Command): void {
   addCommonClientOptions(
     approval
       .command("request-revision")
-      .description("Request revision for an approval")
-      .argument("<approvalId>", "Approval ID")
-      .option("--decision-note <text>", "Decision note")
-      .option("--decided-by-user-id <id>", "Decision actor user ID")
+      .description("승인 요청에 수정 요청")
+      .argument("<approvalId>", "승인 ID")
+      .option("--decision-note <text>", "결정 메모")
+      .option("--decided-by-user-id <id>", "결정한 사용자 ID")
       .action(async (approvalId: string, opts: ApprovalDecisionOptions) => {
         try {
           const ctx = resolveCommandContext(opts);
@@ -203,9 +203,9 @@ export function registerApprovalCommands(program: Command): void {
   addCommonClientOptions(
     approval
       .command("resubmit")
-      .description("Resubmit an approval (optionally with new payload)")
-      .argument("<approvalId>", "Approval ID")
-      .option("--payload <json>", "Payload JSON object")
+      .description("승인 요청 재제출(선택적으로 새 payload 포함)")
+      .argument("<approvalId>", "승인 ID")
+      .option("--payload <json>", "Payload JSON 객체")
       .action(async (approvalId: string, opts: ApprovalResubmitOptions) => {
         try {
           const ctx = resolveCommandContext(opts);
@@ -223,9 +223,9 @@ export function registerApprovalCommands(program: Command): void {
   addCommonClientOptions(
     approval
       .command("comment")
-      .description("Add comment to an approval")
-      .argument("<approvalId>", "Approval ID")
-      .requiredOption("--body <text>", "Comment body")
+      .description("승인 요청에 댓글 추가")
+      .argument("<approvalId>", "승인 ID")
+      .requiredOption("--body <text>", "댓글 본문")
       .action(async (approvalId: string, opts: ApprovalCommentOptions) => {
         try {
           const ctx = resolveCommandContext(opts);

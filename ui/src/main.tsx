@@ -16,10 +16,12 @@ import { ThemeProvider } from "./context/ThemeContext";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { initPluginBridge } from "./plugins/bridge-init";
 import { PluginLauncherProvider } from "./plugins/launchers";
+import { installUiKoreanLocalization } from "./lib/translate";
 import "@mdxeditor/editor/style.css";
 import "./index.css";
 
 initPluginBridge(React, ReactDOM);
+installUiKoreanLocalization();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {

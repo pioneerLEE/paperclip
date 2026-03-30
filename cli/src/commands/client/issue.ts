@@ -62,17 +62,17 @@ interface IssueCheckoutOptions extends BaseClientOptions {
 }
 
 export function registerIssueCommands(program: Command): void {
-  const issue = program.command("issue").description("Issue operations");
+  const issue = program.command("issue").description("이슈 작업");
 
   addCommonClientOptions(
     issue
       .command("list")
-      .description("List issues for a company")
-      .option("-C, --company-id <id>", "Company ID")
-      .option("--status <csv>", "Comma-separated statuses")
-      .option("--assignee-agent-id <id>", "Filter by assignee agent ID")
-      .option("--project-id <id>", "Filter by project ID")
-      .option("--match <text>", "Local text match on identifier/title/description")
+      .description("회사 이슈 목록")
+      .option("-C, --company-id <id>", "회사 ID")
+      .option("--status <csv>", "상태 목록(쉼표 구분)")
+      .option("--assignee-agent-id <id>", "담당 에이전트 ID로 필터링")
+      .option("--project-id <id>", "프로젝트 ID로 필터링")
+      .option("--match <text>", "identifier/title/description 로컬 텍스트 매칭")
       .action(async (opts: IssueBaseOptions) => {
         try {
           const ctx = resolveCommandContext(opts, { requireCompany: true });
@@ -119,8 +119,8 @@ export function registerIssueCommands(program: Command): void {
   addCommonClientOptions(
     issue
       .command("get")
-      .description("Get an issue by UUID or identifier (e.g. PC-12)")
-      .argument("<idOrIdentifier>", "Issue ID or identifier")
+      .description("UUID 또는 식별자(예: PC-12)로 이슈 조회")
+      .argument("<idOrIdentifier>", "이슈 ID 또는 식별자")
       .action(async (idOrIdentifier: string, opts: BaseClientOptions) => {
         try {
           const ctx = resolveCommandContext(opts);
@@ -135,18 +135,18 @@ export function registerIssueCommands(program: Command): void {
   addCommonClientOptions(
     issue
       .command("create")
-      .description("Create an issue")
-      .requiredOption("-C, --company-id <id>", "Company ID")
-      .requiredOption("--title <title>", "Issue title")
-      .option("--description <text>", "Issue description")
-      .option("--status <status>", "Issue status")
-      .option("--priority <priority>", "Issue priority")
-      .option("--assignee-agent-id <id>", "Assignee agent ID")
-      .option("--project-id <id>", "Project ID")
-      .option("--goal-id <id>", "Goal ID")
-      .option("--parent-id <id>", "Parent issue ID")
-      .option("--request-depth <n>", "Request depth integer")
-      .option("--billing-code <code>", "Billing code")
+      .description("이슈 생성")
+      .requiredOption("-C, --company-id <id>", "회사 ID")
+      .requiredOption("--title <title>", "이슈 제목")
+      .option("--description <text>", "이슈 설명")
+      .option("--status <status>", "이슈 상태")
+      .option("--priority <priority>", "이슈 우선순위")
+      .option("--assignee-agent-id <id>", "담당 에이전트 ID")
+      .option("--project-id <id>", "프로젝트 ID")
+      .option("--goal-id <id>", "목표 ID")
+      .option("--parent-id <id>", "상위 이슈 ID")
+      .option("--request-depth <n>", "요청 깊이 정수값")
+      .option("--billing-code <code>", "청구 코드")
       .action(async (opts: IssueCreateOptions) => {
         try {
           const ctx = resolveCommandContext(opts, { requireCompany: true });
@@ -175,20 +175,20 @@ export function registerIssueCommands(program: Command): void {
   addCommonClientOptions(
     issue
       .command("update")
-      .description("Update an issue")
-      .argument("<issueId>", "Issue ID")
-      .option("--title <title>", "Issue title")
-      .option("--description <text>", "Issue description")
-      .option("--status <status>", "Issue status")
-      .option("--priority <priority>", "Issue priority")
-      .option("--assignee-agent-id <id>", "Assignee agent ID")
-      .option("--project-id <id>", "Project ID")
-      .option("--goal-id <id>", "Goal ID")
-      .option("--parent-id <id>", "Parent issue ID")
-      .option("--request-depth <n>", "Request depth integer")
-      .option("--billing-code <code>", "Billing code")
-      .option("--comment <text>", "Optional comment to add with update")
-      .option("--hidden-at <iso8601|null>", "Set hiddenAt timestamp or literal 'null'")
+      .description("이슈 수정")
+      .argument("<issueId>", "이슈 ID")
+      .option("--title <title>", "이슈 제목")
+      .option("--description <text>", "이슈 설명")
+      .option("--status <status>", "이슈 상태")
+      .option("--priority <priority>", "이슈 우선순위")
+      .option("--assignee-agent-id <id>", "담당 에이전트 ID")
+      .option("--project-id <id>", "프로젝트 ID")
+      .option("--goal-id <id>", "목표 ID")
+      .option("--parent-id <id>", "상위 이슈 ID")
+      .option("--request-depth <n>", "요청 깊이 정수값")
+      .option("--billing-code <code>", "청구 코드")
+      .option("--comment <text>", "수정과 함께 추가할 선택 댓글")
+      .option("--hidden-at <iso8601|null>", "hiddenAt 타임스탬프 또는 'null' 설정")
       .action(async (issueId: string, opts: IssueUpdateOptions) => {
         try {
           const ctx = resolveCommandContext(opts);
@@ -218,10 +218,10 @@ export function registerIssueCommands(program: Command): void {
   addCommonClientOptions(
     issue
       .command("comment")
-      .description("Add comment to issue")
-      .argument("<issueId>", "Issue ID")
-      .requiredOption("--body <text>", "Comment body")
-      .option("--reopen", "Reopen if issue is done/cancelled")
+      .description("이슈에 댓글 추가")
+      .argument("<issueId>", "이슈 ID")
+      .requiredOption("--body <text>", "댓글 본문")
+      .option("--reopen", "이슈가 done/cancelled면 다시 열기")
       .action(async (issueId: string, opts: IssueCommentOptions) => {
         try {
           const ctx = resolveCommandContext(opts);
@@ -240,12 +240,12 @@ export function registerIssueCommands(program: Command): void {
   addCommonClientOptions(
     issue
       .command("checkout")
-      .description("Checkout issue for an agent")
-      .argument("<issueId>", "Issue ID")
-      .requiredOption("--agent-id <id>", "Agent ID")
+      .description("에이전트가 이슈를 맡도록 체크아웃")
+      .argument("<issueId>", "이슈 ID")
+      .requiredOption("--agent-id <id>", "에이전트 ID")
       .option(
         "--expected-statuses <csv>",
-        "Expected current statuses",
+        "기대하는 현재 상태 목록",
         "todo,backlog,blocked",
       )
       .action(async (issueId: string, opts: IssueCheckoutOptions) => {
@@ -266,8 +266,8 @@ export function registerIssueCommands(program: Command): void {
   addCommonClientOptions(
     issue
       .command("release")
-      .description("Release issue back to todo and clear assignee")
-      .argument("<issueId>", "Issue ID")
+      .description("이슈를 todo로 되돌리고 담당자 해제")
+      .argument("<issueId>", "이슈 ID")
       .action(async (issueId: string, opts: BaseClientOptions) => {
         try {
           const ctx = resolveCommandContext(opts);

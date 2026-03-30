@@ -27,16 +27,16 @@ export interface ResolvedClientContext {
 
 export function addCommonClientOptions(command: Command, opts?: { includeCompany?: boolean }): Command {
   command
-    .option("-c, --config <path>", "Path to Paperclip config file")
-    .option("-d, --data-dir <path>", "Paperclip data directory root (isolates state from ~/.paperclip)")
-    .option("--context <path>", "Path to CLI context file")
-    .option("--profile <name>", "CLI context profile name")
-    .option("--api-base <url>", "Base URL for the Paperclip API")
-    .option("--api-key <token>", "Bearer token for agent-authenticated calls")
-    .option("--json", "Output raw JSON");
+    .option("-c, --config <path>", "Paperclip 설정 파일 경로")
+    .option("-d, --data-dir <path>", "Paperclip 데이터 디렉터리 루트(~/.paperclip과 분리)")
+    .option("--context <path>", "CLI 컨텍스트 파일 경로")
+    .option("--profile <name>", "CLI 컨텍스트 프로필 이름")
+    .option("--api-base <url>", "Paperclip API 기본 URL")
+    .option("--api-key <token>", "에이전트 인증 호출에 사용할 Bearer 토큰")
+    .option("--json", "원본 JSON 출력");
 
   if (opts?.includeCompany) {
-    command.option("-C, --company-id <id>", "Company ID (overrides context default)");
+    command.option("-C, --company-id <id>", "회사 ID(컨텍스트 기본값보다 우선)");
   }
 
   return command;
@@ -69,7 +69,7 @@ export function resolveCommandContext(
 
   if (opts?.requireCompany && !companyId) {
     throw new Error(
-      "Company ID is required. Pass --company-id, set PAPERCLIP_COMPANY_ID, or set context profile companyId via `paperclipai context set`.",
+      "회사 ID가 필요합니다. --company-id를 전달하거나, PAPERCLIP_COMPANY_ID를 설정하거나, `paperclipai context set`으로 context profile companyId를 지정하세요.",
     );
   }
 
@@ -211,7 +211,7 @@ function readKeyFromProfileEnv(profile: ClientContextProfile): string | undefine
 export function handleCommandError(error: unknown): never {
   if (error instanceof ApiRequestError) {
     const detailSuffix = error.details !== undefined ? ` details=${JSON.stringify(error.details)}` : "";
-    console.error(pc.red(`API error ${error.status}: ${error.message}${detailSuffix}`));
+    console.error(pc.red(`API 오류 ${error.status}: ${error.message}${detailSuffix}`));
     process.exit(1);
   }
 

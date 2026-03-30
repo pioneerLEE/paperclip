@@ -11,6 +11,7 @@ import { useCompany } from "../context/CompanyContext";
 import { useDialog } from "../context/DialogContext";
 import { cn } from "../lib/utils";
 import { useInboxBadge } from "../hooks/useInboxBadge";
+import { translateUiText as tr } from "../lib/translate";
 
 interface MobileBottomNavProps {
   visible: boolean;
@@ -62,7 +63,7 @@ export function MobileBottomNav({ visible }: MobileBottomNavProps) {
         "fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85 transition-transform duration-200 ease-out md:hidden pb-[env(safe-area-inset-bottom)]",
         visible ? "translate-y-0" : "translate-y-full",
       )}
-      aria-label="Mobile navigation"
+      aria-label={tr("Mobile navigation")}
     >
       <div className="grid h-16 grid-cols-5 px-1">
         {items.map((item) => {
@@ -82,7 +83,7 @@ export function MobileBottomNav({ visible }: MobileBottomNavProps) {
                 )}
               >
                 <Icon className="h-[18px] w-[18px]" />
-                <span className="truncate">{item.label}</span>
+                <span className="truncate">{tr(item.label)}</span>
               </button>
             );
           }
@@ -111,7 +112,7 @@ export function MobileBottomNav({ visible }: MobileBottomNavProps) {
                       </span>
                     )}
                   </span>
-                  <span className="truncate">{item.label}</span>
+                  <span className="truncate">{tr(item.label)}</span>
                 </>
               )}
             </NavLink>

@@ -38,10 +38,10 @@ function withStrictModeNote(
   return {
     ...base,
     status: "warn",
-    message: `${base.message}; strict secret mode is disabled for postgres deployment`,
+    message: `${base.message}; postgres 배포에서 strict secret 모드가 비활성화되어 있습니다`,
     repairHint: base.repairHint
-      ? `${base.repairHint}. Consider enabling secrets.strictMode`
-      : "Consider enabling secrets.strictMode",
+      ? `${base.repairHint}. secrets.strictMode 활성화를 고려하세요`
+      : "secrets.strictMode 활성화를 고려하세요",
   };
 }
 
@@ -49,11 +49,11 @@ export function secretsCheck(config: PaperclipConfig, configPath?: string): Chec
   const provider = config.secrets.provider;
   if (provider !== "local_encrypted") {
     return {
-      name: "Secrets adapter",
+      name: "시크릿 어댑터",
       status: "fail",
-      message: `${provider} is configured, but this build only supports local_encrypted`,
+      message: `${provider} 가 설정되어 있지만 이 빌드는 local_encrypted 만 지원합니다`,
       canRepair: false,
-      repairHint: "Run `paperclipai configure --section secrets` and set provider to local_encrypted",
+      repairHint: "`paperclipai configure --section secrets` 를 실행해 provider 를 local_encrypted 로 설정하세요",
     };
   }
 
@@ -61,20 +61,20 @@ export function secretsCheck(config: PaperclipConfig, configPath?: string): Chec
   if (envMasterKey && envMasterKey.trim().length > 0) {
     if (!decodeMasterKey(envMasterKey)) {
       return {
-        name: "Secrets adapter",
+        name: "시크릿 어댑터",
         status: "fail",
         message:
-          "PAPERCLIP_SECRETS_MASTER_KEY is invalid (expected 32-byte base64, 64-char hex, or raw 32-char string)",
+          "PAPERCLIP_SECRETS_MASTER_KEY 가 올바르지 않습니다 (32바이트 base64, 64자리 hex, 또는 길이 32의 원문 문자열 필요)",
         canRepair: false,
-        repairHint: "Set PAPERCLIP_SECRETS_MASTER_KEY to a valid key or unset it to use a key file",
+        repairHint: "PAPERCLIP_SECRETS_MASTER_KEY 에 올바른 키를 설정하거나, 키 파일을 쓰려면 이 값을 해제하세요",
       };
     }
 
     return withStrictModeNote(
       {
-        name: "Secrets adapter",
+        name: "시크릿 어댑터",
         status: "pass",
-        message: "Local encrypted provider configured via PAPERCLIP_SECRETS_MASTER_KEY",
+        message: "PAPERCLIP_SECRETS_MASTER_KEY 를 통해 로컬 암호화 제공자가 설정되었습니다",
       },
       config,
     );
@@ -90,9 +90,9 @@ export function secretsCheck(config: PaperclipConfig, configPath?: string): Chec
   if (!fs.existsSync(keyFilePath)) {
     return withStrictModeNote(
       {
-        name: "Secrets adapter",
+        name: "시크릿 어댑터",
         status: "warn",
-        message: `Secrets key file does not exist yet: ${keyFilePath}`,
+        message: `시크릿 키 파일이 아직 없습니다: ${keyFilePath}`,
         canRepair: true,
         repair: () => {
           fs.mkdirSync(path.dirname(keyFilePath), { recursive: true });
@@ -106,7 +106,7 @@ export function secretsCheck(config: PaperclipConfig, configPath?: string): Chec
             // best effort
           }
         },
-        repairHint: "Run with --repair to create a local encrypted secrets key file",
+        repairHint: "--repair 와 함께 실행해 로컬 암호화 시크릿 키 파일을 생성하세요",
       },
       config,
     );
@@ -117,29 +117,29 @@ export function secretsCheck(config: PaperclipConfig, configPath?: string): Chec
     raw = fs.readFileSync(keyFilePath, "utf8");
   } catch (err) {
     return {
-      name: "Secrets adapter",
+      name: "시크릿 어댑터",
       status: "fail",
-      message: `Could not read secrets key file: ${err instanceof Error ? err.message : String(err)}`,
+      message: `시크릿 키 파일을 읽을 수 없습니다: ${err instanceof Error ? err.message : String(err)}`,
       canRepair: false,
-      repairHint: "Check file permissions or set PAPERCLIP_SECRETS_MASTER_KEY",
+      repairHint: "파일 권한을 확인하거나 PAPERCLIP_SECRETS_MASTER_KEY 를 설정하세요",
     };
   }
 
   if (!decodeMasterKey(raw)) {
     return {
-      name: "Secrets adapter",
+      name: "시크릿 어댑터",
       status: "fail",
-      message: `Invalid key material in ${keyFilePath}`,
+      message: `${keyFilePath} 의 키 내용이 올바르지 않습니다`,
       canRepair: false,
-      repairHint: "Replace with valid key material or delete it and run doctor --repair",
+      repairHint: "올바른 키로 교체하거나 삭제 후 doctor --repair 를 실행하세요",
     };
   }
 
   return withStrictModeNote(
     {
-      name: "Secrets adapter",
+      name: "시크릿 어댑터",
       status: "pass",
-      message: `Local encrypted provider configured with key file ${keyFilePath}`,
+      message: `키 파일 ${keyFilePath} 로 로컬 암호화 제공자가 설정되었습니다`,
     },
     config,
   );

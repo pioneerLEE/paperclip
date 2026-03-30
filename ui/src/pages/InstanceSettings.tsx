@@ -73,7 +73,7 @@ export function InstanceSettings() {
       ]);
     },
     onError: (error) => {
-      setActionError(error instanceof Error ? error.message : "Failed to update heartbeat.");
+      setActionError(error instanceof Error ? error.message : "하트비트 업데이트에 실패했습니다.");
     },
   });
 
@@ -103,11 +103,11 @@ export function InstanceSettings() {
       const failures = results.filter((result): result is PromiseRejectedResult => result.status === "rejected");
       if (failures.length > 0) {
         const firstError = failures[0]?.reason;
-        const detail = firstError instanceof Error ? firstError.message : "Unknown error";
+        const detail = firstError instanceof Error ? firstError.message : "알 수 없는 오류";
         throw new Error(
           failures.length === 1
-            ? `Failed to disable 1 timer heartbeat: ${detail}`
-            : `Failed to disable ${failures.length} of ${enabled.length} timer heartbeats. First error: ${detail}`,
+            ? `타이머 하트비트 1개를 비활성화하지 못했습니다: ${detail}`
+            : `타이머 하트비트 ${enabled.length}개 중 ${failures.length}개를 비활성화하지 못했습니다. 첫 오류: ${detail}`,
         );
       }
       return enabled;
@@ -126,7 +126,7 @@ export function InstanceSettings() {
       ]);
     },
     onError: (error) => {
-      setActionError(error instanceof Error ? error.message : "Failed to disable all heartbeats.");
+      setActionError(error instanceof Error ? error.message : "모든 하트비트 비활성화에 실패했습니다.");
     },
   });
 
@@ -186,8 +186,7 @@ export function InstanceSettings() {
             className="ml-auto h-7 text-xs"
             disabled={disableAllMutation.isPending}
             onClick={() => {
-              const noun = enabledCount === 1 ? "agent" : "agents";
-              if (!window.confirm(`Disable timer heartbeats for all ${enabledCount} enabled ${noun}?`)) {
+              if (!window.confirm(`활성화된 에이전트 ${enabledCount}개의 타이머 하트비트를 모두 비활성화할까요?`)) {
                 return;
               }
               disableAllMutation.mutate(agents);

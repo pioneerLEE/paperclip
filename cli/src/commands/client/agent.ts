@@ -157,13 +157,13 @@ function buildAgentEnvExports(input: {
 }
 
 export function registerAgentCommands(program: Command): void {
-  const agent = program.command("agent").description("Agent operations");
+  const agent = program.command("agent").description("에이전트 작업");
 
   addCommonClientOptions(
     agent
       .command("list")
-      .description("List agents for a company")
-      .requiredOption("-C, --company-id <id>", "Company ID")
+      .description("회사 에이전트 목록")
+      .requiredOption("-C, --company-id <id>", "회사 ID")
       .action(async (opts: AgentListOptions) => {
         try {
           const ctx = resolveCommandContext(opts, { requireCompany: true });
@@ -202,8 +202,8 @@ export function registerAgentCommands(program: Command): void {
   addCommonClientOptions(
     agent
       .command("get")
-      .description("Get one agent")
-      .argument("<agentId>", "Agent ID")
+      .description("에이전트 1명 조회")
+      .argument("<agentId>", "에이전트 ID")
       .action(async (agentId: string, opts: BaseClientOptions) => {
         try {
           const ctx = resolveCommandContext(opts);
@@ -219,14 +219,14 @@ export function registerAgentCommands(program: Command): void {
     agent
       .command("local-cli")
       .description(
-        "Create an agent API key, install local Paperclip skills for Codex/Claude, and print shell exports",
+        "에이전트 API 키를 만들고 Codex/Claude용 로컬 Paperclip 스킬을 설치한 뒤 셸 export를 출력",
       )
-      .argument("<agentRef>", "Agent ID or shortname/url-key")
-      .requiredOption("-C, --company-id <id>", "Company ID")
-      .option("--key-name <name>", "API key label", "local-cli")
+      .argument("<agentRef>", "에이전트 ID 또는 shortname/url-key")
+      .requiredOption("-C, --company-id <id>", "회사 ID")
+      .option("--key-name <name>", "API 키 라벨", "local-cli")
       .option(
         "--no-install-skills",
-        "Skip installing Paperclip skills into ~/.codex/skills and ~/.claude/skills",
+        "~/.codex/skills와 ~/.claude/skills에 Paperclip 스킬 설치를 건너뜀",
       )
       .action(async (agentRef: string, opts: AgentLocalCliOptions) => {
         try {
@@ -236,14 +236,14 @@ export function registerAgentCommands(program: Command): void {
             `/api/agents/${encodeURIComponent(agentRef)}?${query.toString()}`,
           );
           if (!agentRow) {
-            throw new Error(`Agent not found: ${agentRef}`);
+            throw new Error(`에이전트를 찾을 수 없습니다: ${agentRef}`);
           }
 
           const now = new Date().toISOString().replaceAll(":", "-");
           const keyName = opts.keyName?.trim() ? opts.keyName.trim() : `local-cli-${now}`;
           const key = await ctx.api.post<CreatedAgentKey>(`/api/agents/${agentRow.id}/keys`, { name: keyName });
           if (!key) {
-            throw new Error("Failed to create API key");
+            throw new Error("API 키 생성에 실패했습니다");
           }
 
           const installSummaries: SkillsInstallSummary[] = [];
@@ -251,7 +251,7 @@ export function registerAgentCommands(program: Command): void {
             const skillsDir = await resolvePaperclipSkillsDir(__moduleDir, [path.resolve(process.cwd(), "skills")]);
             if (!skillsDir) {
               throw new Error(
-                "Could not locate local Paperclip skills directory. Expected ./skills in the repo checkout.",
+                "로컬 Paperclip skills 디렉터리를 찾지 못했습니다. repo checkout의 ./skills를 예상했습니다.",
               );
             }
 
@@ -291,20 +291,20 @@ export function registerAgentCommands(program: Command): void {
             return;
           }
 
-          console.log(`Agent: ${agentRow.name} (${agentRow.id})`);
-          console.log(`API key created: ${key.name} (${key.id})`);
+          console.log(`에이전트: ${agentRow.name} (${agentRow.id})`);
+          console.log(`API 키 생성됨: ${key.name} (${key.id})`);
           if (installSummaries.length > 0) {
             for (const summary of installSummaries) {
               console.log(
                 `${summary.tool}: linked=${summary.linked.length} removed=${summary.removed.length} skipped=${summary.skipped.length} failed=${summary.failed.length} target=${summary.target}`,
               );
               for (const failed of summary.failed) {
-                console.log(`  failed ${failed.name}: ${failed.error}`);
+                console.log(`  실패 ${failed.name}: ${failed.error}`);
               }
             }
           }
           console.log("");
-          console.log("# Run this in your shell before launching codex/claude:");
+          console.log("# codex/claude 실행 전에 셸에서 아래를 실행하세요:");
           console.log(exportsText);
         } catch (err) {
           handleCommandError(err);

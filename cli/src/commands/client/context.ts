@@ -24,15 +24,15 @@ interface ContextSetOptions extends ContextOptions {
 }
 
 export function registerContextCommands(program: Command): void {
-  const context = program.command("context").description("Manage CLI client context profiles");
+  const context = program.command("context").description("CLI 클라이언트 컨텍스트 프로필 관리");
 
   context
     .command("show")
-    .description("Show current context and active profile")
-    .option("-d, --data-dir <path>", "Paperclip data directory root (isolates state from ~/.paperclip)")
-    .option("--context <path>", "Path to CLI context file")
-    .option("--profile <name>", "Profile to inspect")
-    .option("--json", "Output raw JSON")
+    .description("현재 컨텍스트와 활성 프로필 보기")
+    .option("-d, --data-dir <path>", "Paperclip 데이터 디렉터리 루트(~/.paperclip과 분리)")
+    .option("--context <path>", "CLI 컨텍스트 파일 경로")
+    .option("--profile <name>", "조회할 프로필 이름")
+    .option("--json", "원본 JSON 출력")
     .action((opts: ContextOptions) => {
       const contextPath = resolveContextPath(opts.context);
       const store = readContext(opts.context);
@@ -49,10 +49,10 @@ export function registerContextCommands(program: Command): void {
 
   context
     .command("list")
-    .description("List available context profiles")
-    .option("-d, --data-dir <path>", "Paperclip data directory root (isolates state from ~/.paperclip)")
-    .option("--context <path>", "Path to CLI context file")
-    .option("--json", "Output raw JSON")
+    .description("사용 가능한 컨텍스트 프로필 목록")
+    .option("-d, --data-dir <path>", "Paperclip 데이터 디렉터리 루트(~/.paperclip과 분리)")
+    .option("--context <path>", "CLI 컨텍스트 파일 경로")
+    .option("--json", "원본 JSON 출력")
     .action((opts: ContextOptions) => {
       const store = readContext(opts.context);
       const rows = Object.entries(store.profiles).map(([name, profile]) => ({
@@ -67,26 +67,26 @@ export function registerContextCommands(program: Command): void {
 
   context
     .command("use")
-    .description("Set active context profile")
-    .argument("<profile>", "Profile name")
-    .option("-d, --data-dir <path>", "Paperclip data directory root (isolates state from ~/.paperclip)")
-    .option("--context <path>", "Path to CLI context file")
+    .description("활성 컨텍스트 프로필 설정")
+    .argument("<profile>", "프로필 이름")
+    .option("-d, --data-dir <path>", "Paperclip 데이터 디렉터리 루트(~/.paperclip과 분리)")
+    .option("--context <path>", "CLI 컨텍스트 파일 경로")
     .action((profile: string, opts: ContextOptions) => {
       setCurrentProfile(profile, opts.context);
-      console.log(pc.green(`Active profile set to '${profile}'.`));
+      console.log(pc.green(`활성 프로필을 '${profile}'(으)로 설정했습니다.`));
     });
 
   context
     .command("set")
-    .description("Set values on a profile")
-    .option("-d, --data-dir <path>", "Paperclip data directory root (isolates state from ~/.paperclip)")
-    .option("--context <path>", "Path to CLI context file")
-    .option("--profile <name>", "Profile name (default: current profile)")
-    .option("--api-base <url>", "Default API base URL")
-    .option("--company-id <id>", "Default company ID")
-    .option("--api-key-env-var-name <name>", "Env var containing API key (recommended)")
-    .option("--use", "Set this profile as active")
-    .option("--json", "Output raw JSON")
+    .description("프로필 값 설정")
+    .option("-d, --data-dir <path>", "Paperclip 데이터 디렉터리 루트(~/.paperclip과 분리)")
+    .option("--context <path>", "CLI 컨텍스트 파일 경로")
+    .option("--profile <name>", "프로필 이름(기본값: 현재 프로필)")
+    .option("--api-base <url>", "기본 API URL")
+    .option("--company-id <id>", "기본 회사 ID")
+    .option("--api-key-env-var-name <name>", "API 키가 들어 있는 환경 변수 이름(권장)")
+    .option("--use", "이 프로필을 활성 프로필로 설정")
+    .option("--json", "원본 JSON 출력")
     .action((opts: ContextSetOptions) => {
       const existing = readContext(opts.context);
       const targetProfile = opts.profile?.trim() || existing.currentProfile || "default";
@@ -115,9 +115,9 @@ export function registerContextCommands(program: Command): void {
       };
 
       if (!opts.json) {
-        console.log(pc.green(`Updated profile '${targetProfile}'.`));
+        console.log(pc.green(`프로필 '${targetProfile}'을(를) 업데이트했습니다.`));
         if (opts.use) {
-          console.log(pc.green(`Set '${targetProfile}' as active profile.`));
+          console.log(pc.green(`'${targetProfile}' 프로필을 활성 프로필로 설정했습니다.`));
         }
       }
       printOutput(payload, { json: opts.json });

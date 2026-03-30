@@ -6,28 +6,28 @@ export function configCheck(configPath?: string): CheckResult {
 
   if (!configExists(configPath)) {
     return {
-      name: "Config file",
+      name: "설정 파일",
       status: "fail",
-      message: `Config file not found at ${filePath}`,
+      message: `${filePath} 에 설정 파일이 없습니다`,
       canRepair: false,
-      repairHint: "Run `paperclipai onboard` to create one",
+      repairHint: "`paperclipai onboard` 를 실행해 생성하세요",
     };
   }
 
   try {
     readConfig(configPath);
     return {
-      name: "Config file",
+      name: "설정 파일",
       status: "pass",
-      message: `Valid config at ${filePath}`,
+      message: `${filePath} 의 설정이 유효합니다`,
     };
   } catch (err) {
     return {
-      name: "Config file",
+      name: "설정 파일",
       status: "fail",
-      message: `Invalid config: ${err instanceof Error ? err.message : String(err)}`,
+      message: `설정이 올바르지 않습니다: ${err instanceof Error ? err.message : String(err)}`,
       canRepair: false,
-      repairHint: "Run `paperclipai configure --section database` (or `paperclipai onboard` to recreate)",
+      repairHint: "`paperclipai configure --section database` 를 실행하거나 `paperclipai onboard` 로 다시 생성하세요",
     };
   }
 }

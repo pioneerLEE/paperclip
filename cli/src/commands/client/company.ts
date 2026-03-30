@@ -1040,12 +1040,12 @@ function assertDeleteFlags(opts: CompanyDeleteOptions): void {
 }
 
 export function registerCompanyCommands(program: Command): void {
-  const company = program.command("company").description("Company operations");
+  const company = program.command("company").description("회사 작업");
 
   addCommonClientOptions(
     company
       .command("list")
-      .description("List companies")
+      .description("회사 목록")
       .action(async (opts: CompanyCommandOptions) => {
         try {
           const ctx = resolveCommandContext(opts);
@@ -1080,8 +1080,8 @@ export function registerCompanyCommands(program: Command): void {
   addCommonClientOptions(
     company
       .command("get")
-      .description("Get one company")
-      .argument("<companyId>", "Company ID")
+      .description("회사 1개 조회")
+      .argument("<companyId>", "회사 ID")
       .action(async (companyId: string, opts: CompanyCommandOptions) => {
         try {
           const ctx = resolveCommandContext(opts);
@@ -1096,15 +1096,15 @@ export function registerCompanyCommands(program: Command): void {
   addCommonClientOptions(
     company
       .command("export")
-      .description("Export a company into a portable markdown package")
-      .argument("<companyId>", "Company ID")
-      .requiredOption("--out <path>", "Output directory")
-      .option("--include <values>", "Comma-separated include set: company,agents,projects,issues,tasks,skills", "company,agents")
-      .option("--skills <values>", "Comma-separated skill slugs/keys to export")
-      .option("--projects <values>", "Comma-separated project shortnames/ids to export")
-      .option("--issues <values>", "Comma-separated issue identifiers/ids to export")
-      .option("--project-issues <values>", "Comma-separated project shortnames/ids whose issues should be exported")
-      .option("--expand-referenced-skills", "Vendor skill contents instead of exporting upstream references", false)
+      .description("회사를 이동 가능한 마크다운 패키지로 내보내기")
+      .argument("<companyId>", "회사 ID")
+      .requiredOption("--out <path>", "출력 디렉터리")
+      .option("--include <values>", "포함할 항목 목록: company,agents,projects,issues,tasks,skills", "company,agents")
+      .option("--skills <values>", "내보낼 skill slug/key 목록(쉼표 구분)")
+      .option("--projects <values>", "내보낼 project shortname/id 목록(쉼표 구분)")
+      .option("--issues <values>", "내보낼 issue identifier/id 목록(쉼표 구분)")
+      .option("--project-issues <values>", "이슈를 함께 내보낼 project shortname/id 목록(쉼표 구분)")
+      .option("--expand-referenced-skills", "상위 참조 대신 skill 내용을 vendoring 해서 내보내기", false)
       .action(async (companyId: string, opts: CompanyExportOptions) => {
         try {
           const ctx = resolveCommandContext(opts);
@@ -1150,18 +1150,18 @@ export function registerCompanyCommands(program: Command): void {
   addCommonClientOptions(
     company
       .command("import")
-      .description("Import a portable markdown company package from local path, URL, or GitHub")
-      .argument("<fromPathOrUrl>", "Source path or URL")
-      .option("--include <values>", "Comma-separated include set: company,agents,projects,issues,tasks,skills")
-      .option("--target <mode>", "Target mode: new | existing")
-      .option("-C, --company-id <id>", "Existing target company ID")
-      .option("--new-company-name <name>", "Name override for --target new")
-      .option("--agents <list>", "Comma-separated agent slugs to import, or all", "all")
-      .option("--collision <mode>", "Collision strategy: rename | skip | replace", "rename")
-      .option("--ref <value>", "Git ref to use for GitHub imports (branch, tag, or commit)")
-      .option("--paperclip-url <url>", "Alias for --api-base on this command")
-      .option("--yes", "Accept default selection and skip the pre-import confirmation prompt", false)
-      .option("--dry-run", "Run preview only without applying", false)
+      .description("로컬 경로, URL 또는 GitHub에서 이동 가능한 회사 패키지 가져오기")
+      .argument("<fromPathOrUrl>", "원본 경로 또는 URL")
+      .option("--include <values>", "포함할 항목 목록: company,agents,projects,issues,tasks,skills")
+      .option("--target <mode>", "대상 모드: new | existing")
+      .option("-C, --company-id <id>", "기존 대상 회사 ID")
+      .option("--new-company-name <name>", "--target new일 때 사용할 회사 이름")
+      .option("--agents <list>", "가져올 agent slug 목록 또는 all", "all")
+      .option("--collision <mode>", "충돌 처리 방식: rename | skip | replace", "rename")
+      .option("--ref <value>", "GitHub 가져오기에 사용할 Git ref(branch, tag, commit)")
+      .option("--paperclip-url <url>", "이 명령에서 --api-base의 별칭")
+      .option("--yes", "기본 선택을 수락하고 가져오기 전 확인 프롬프트 건너뜀", false)
+      .option("--dry-run", "실제 적용 없이 미리보기만 실행", false)
       .action(async (fromPathOrUrl: string, opts: CompanyImportOptions) => {
         try {
           if (!opts.apiBase?.trim() && opts.paperclipUrl?.trim()) {
@@ -1372,17 +1372,17 @@ export function registerCompanyCommands(program: Command): void {
   addCommonClientOptions(
     company
       .command("delete")
-      .description("Delete a company by ID or shortname/prefix (destructive)")
-      .argument("<selector>", "Company ID or issue prefix (for example PAP)")
+      .description("ID 또는 shortname/prefix로 회사 삭제(파괴적 작업)")
+      .argument("<selector>", "회사 ID 또는 이슈 prefix(예: PAP)")
       .option(
         "--by <mode>",
-        "Selector mode: auto | id | prefix",
+        "선택자 모드: auto | id | prefix",
         "auto",
       )
-      .option("--yes", "Required safety flag to confirm destructive action", false)
+      .option("--yes", "파괴적 작업 확인용 필수 안전 플래그", false)
       .option(
         "--confirm <value>",
-        "Required safety value: target company ID or shortname/prefix",
+        "필수 안전 확인값: 대상 회사 ID 또는 shortname/prefix",
       )
       .action(async (selector: string, opts: CompanyDeleteOptions) => {
         try {
